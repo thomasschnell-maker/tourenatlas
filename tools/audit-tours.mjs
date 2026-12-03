@@ -66,7 +66,18 @@ export function indexWays(features) {
     const c = f.geometry?.coordinates;
     if (!c || c.length < 2) continue;
     const keys = new Set();
-    for (const [lon, lat] of c) keys.add(`${Math.floor(lon / G)}:${Math.floor(lat / G)}`);
+    // Index along segments, not only vertices. A long straight way may cross
+    // many raster cells without intermediate vertices. Half-cell sampling
+    // plus the existing 3×3 neighborhood guarantees candidate coverage.
+    for (let i = 1; i < c.length; i++) {
+      const [x0, y0] = c[i - 1], [x1, y1] = c[i];
+      if (![x0, y0, x1, y1].every(Number.isFinite)) continue;
+      const n = Math.max(1, Math.ceil(2 * Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) / G));
+      for (let j = 0; j <= n; j++) {
+        const t = j / n;
+        keys.add(`${Math.floor((x0 + (x1 - x0) * t) / G)}:${Math.floor((y0 + (y1 - y0) * t) / G)}`);
+      }
+    }
     for (const k of keys) (grid.get(k) || grid.set(k, []).get(k)).push(f);
   }
   return (lon, lat) => {
@@ -134,16 +145,17 @@ export function auditLine(line, near, activity) {
     if (run && run.key === c.key) {
       run.m += STEP_M;
       if (f.properties.name) run.names.add(f.properties.name);
+      run.osmRefs.add(`way/${f.properties.osm_id}`);
       return;
     }
     close();
-    run = { ...c, m: 0, at: pts[i].map((v) => Math.round(v * 1e5) / 1e5), osm: `way/${f.properties.osm_id}`, names: new Set(f.properties.name ? [f.properties.name] : []) };
+    run = { ...c, m: 0, at: pts[i].map((v) => Math.round(v * 1e5) / 1e5), osm: `way/${f.properties.osm_id}`, osmRefs: new Set([`way/${f.properties.osm_id}`]), names: new Set(f.properties.name ? [f.properties.name] : []) };
   });
   close();
   return {
     km: Math.round(((pts.length - 1) * STEP_M) / 100) / 10,
     pathShare: pts.length ? Math.round((onPath / pts.length) * 100) : 0,
-    findings: findings.map((x) => ({ level: x.level, key: x.key, text: x.text, m: x.m, at: x.at, osm: x.osm, names: [...x.names].slice(0, 3) }))
+    findings: findings.map((x) => ({ level: x.level, key: x.key, text: x.text, m: x.m, at: x.at, osm: x.osm, osmRefs: [...x.osmRefs], names: [...x.names].slice(0, 3) }))
   };
 }
 
