@@ -1,0 +1,32 @@
+Tower review run: 700cd554-4714-8321-9825-37272aa01f02
+UTC: 2026-12-03T10:14:15Z
+Repository: thomasschnell-maker/tourenatlas
+Candidate: 44fe14347914f7b620fafe6e9ea1c44b15e2f949
+Source audit blob: d3c2035529f9f88af32b347c9acf04021b4ba62b
+Source geo blob: b716b28ea0348481ad70c1fda848d3deb44cd062
+Node: v24.22.3
+Network: not used
+Data: synthetic only
+
+SHA-256:
+e5059b4e5a17f686f0e4f7d3e46d8a27f642510d7a0df2062b422314664ebaf3  review/issue51/issue51-regression.test.mjs
+bba5822bd5ba4c098b3846aca3e360dbbc061dd59f9000614360995cc54d22a3  tools/audit-tours.mjs
+5152db3c03d2ecd7df7b11a3da20daed85e7c6db3b93bd6a01c00c208343e3fa  js/geo.js
+
+Command:
+node --test review/issue51/issue51-regression.test.mjs
+
+Output:
+✔ same warning category merges two OSM ways but keeps only first osm reference
+✔ vertex-only raster index misses a long segment crossing the query cell
+tests 2
+pass 2
+fail 0
+cancelled 0
+skipped 0
+todo 0
+
+Interpretation:
+1. Confirmed: auditLine collapses contiguous findings with the same warning key across two distinct OSM ways, retains both names, but exposes only the first OSM way reference.
+2. Confirmed: indexWays indexes vertex cells only; a long segment whose endpoints are outside the query cell and its neighboring cells is absent from the candidate set. Adding a midpoint vertex makes it discoverable.
+3. This reproduces mechanisms only. It does not prove the real Freibergsee cause, completeness of the 13-tour audit, legal route permissibility, or live/cache behavior.
