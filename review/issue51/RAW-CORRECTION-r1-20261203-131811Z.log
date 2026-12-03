@@ -1,0 +1,28 @@
+Independent review run: a183e37d-44d8-4025-ba6a-33fa4d6926d0
+UTC: 2026-12-03T13:18:11Z
+Candidate commit: 009fda0d97a8df147e69c5f690a67d383c9a686b
+Delivery/record commit: df2393624ecbdac85cbe86c0c7467e553a48bcc9
+Code blob: 89796df85f80267e8b750dda775976eb262542b0
+Test blob: 2932a705da9fa075438013ffb65b98767c50946e
+Node: v24.22.3
+Network: not used
+Data: synthetic only
+Command: node --test tests/audit.test.js tests/independent-extra.test.js
+Exit: 0
+
+✔ classifyWay: Rad – Stufen, Radverbot, Bergweg T3+, MTB S3 warnen; T2 und Fussweg sind Hinweise (1.45701ms)
+✔ classifyWay: Wandern – T4+ und Klettersteig warnen, T3 Hinweis, T1/T2 unbedenklich (0.339811ms)
+✔ sample: gleichmässige Punkte entlang der Linie (0.308344ms)
+✔ auditLine: Bergweg-Abschnitt auf E-Bike-Route wird mit Länge und Ort gemeldet, Kreuzung nicht (5.095451ms)
+✔ Issue 51: zusammenhängende Warnung erhält alle OSM-Wegreferenzen (0.633252ms)
+✔ Issue 51: Rasterindex erfasst ein langes Segment ohne Zwischenvertex (0.627734ms)
+✔ independent: three contiguous ways preserve all unique OSM references (4.346935ms)
+✔ independent: diagonal segment is indexed between distant vertices (1.062577ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.676746
