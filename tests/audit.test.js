@@ -55,3 +55,21 @@ test('auditLine: Bergweg-Abschnitt auf E-Bike-Route wird mit Länge und Ort geme
   // Ohne Wege (Strasse): nichts zu melden
   assert.deepEqual(auditLine(route, indexWays([]), 'ebike').findings, []);
 });
+
+
+test('Issue 51: zusammenhängende Warnung erhält alle OSM-Wegreferenzen', () => {
+  const route = [[10, 47], [10, 47.0022]];
+  const ways = [way(101, [[10, 47], [10, 47.0011]], { highway: 'track', bicycle: 'no', name: 'A' }), way(102, [[10, 47.0011], [10, 47.0022]], { highway: 'track', bicycle: 'no', name: 'B' })];
+  const r = auditLine(route, indexWays(ways), 'bike');
+  assert.equal(r.findings.length, 1);
+  assert.deepEqual(r.findings[0].osmRefs, ['way/101', 'way/102']);
+  assert.equal(r.findings[0].osm, 'way/101'); // kompatibles Legacy-Feld
+});
+
+test('Issue 51: Rasterindex erfasst ein langes Segment ohne Zwischenvertex', () => {
+  const f = way(103, [[10, 47], [10, 47.018]], { highway: 'track', bicycle: 'no' });
+  assert.ok(indexWays([f])(10, 47.009).has(f));
+  const r = auditLine([[10, 47.007], [10, 47.011]], indexWays([f]), 'bike');
+  assert.equal(r.findings[0]?.key, 'radverbot');
+  assert.equal(r.pathShare, 100);
+});
