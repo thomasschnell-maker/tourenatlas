@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { auditLine, classifyWay, indexWays, sample } from '../tools/audit-tours.mjs';
+import { applyBekannt, auditLine, classifyWay, indexWays, sample } from '../tools/audit-tours.mjs';
 
 const way = (id, coords, props) => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { osm_id: id, ...props } });
 
@@ -54,4 +54,32 @@ test('auditLine: Bergweg-Abschnitt auf E-Bike-Route wird mit Länge und Ort geme
   assert.equal(auditLine(route, indexWays(ways), 'hike').findings[0].level, 'info');
   // Ohne Wege (Strasse): nichts zu melden
   assert.deepEqual(auditLine(route, indexWays([]), 'ebike').findings, []);
+});
+
+test('applyBekannt: vor Ort geklärte Stelle wird Hinweis mit Grund, andere Befunde bleiben', () => {
+  const f = [
+    { level: 'warn', key: 'radverbot', text: 'Radfahren verboten (bicycle=no)', m: 1440, at: [10.264, 47.383], osm: 'way/27128558', names: ['Edmund-Probst-Weg'] },
+    { level: 'warn', key: 'stufen', text: 'Treppe/Stufen – Rad tragen', m: 80, at: [10.27, 47.39], osm: 'way/27128558', names: [] },
+    { level: 'warn', key: 'radverbot', text: 'Radfahren verboten (bicycle=no)', m: 200, at: [10.21, 47.49], osm: 'way/835419723', names: [] }
+  ];
+  const out = applyBekannt(f, [{ osm: 'way/27128558', key: 'radverbot', grund: 'geschoben (Test)' }]);
+  assert.equal(out.length, 3); // nichts wird gelöscht
+  assert.deepEqual([out[0].level, out[0].key], ['info', 'bekannt']);
+  assert.match(out[0].text, /geschoben \(Test\).*Radfahren verboten/);
+  assert.equal(out[0].m, 1440);
+  assert.equal(out[1].level, 'warn'); // gleicher Weg, andere Art: bleibt Warnung
+  assert.equal(out[2].level, 'warn'); // anderer Weg: bleibt Warnung
+  assert.deepEqual(applyBekannt(f, undefined), f); // ohne Feld unverändert
+  assert.deepEqual(applyBekannt(f, [{ osm: 'way/27128558' }]), f); // unvollständiger Eintrag (ohne Art) wirkt nicht
+});
+
+test('touren-quelle: bekannte Stellen nur mit Weg, Art und Grund', async () => {
+  const { readFileSync } = await import('node:fs');
+  const d = JSON.parse(readFileSync(new URL('../data/touren-quelle.json', import.meta.url), 'utf8'));
+  const mit = d.tours.filter((t) => t.bekannt);
+  assert.ok(mit.length >= 1);
+  for (const t of mit) for (const b of t.bekannt) {
+    assert.match(b.osm, /^way\/\d+$/, t.id);
+    assert.ok(b.key && b.grund && b.grund.trim(), t.id);
+  }
 });
