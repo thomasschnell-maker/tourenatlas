@@ -147,6 +147,19 @@ export function auditLine(line, near, activity) {
   };
 }
 
+/**
+ * Bekannte Stellen einer Tour (Feld `bekannt` in data/touren-quelle.json): vor Ort geklärte Befunde, z. B. „geschoben“.
+ * Ein Befund gilt als bekannt, wenn OSM-Weg und Art übereinstimmen; er wird zum Hinweis (ℹ️) mit Grund, nie gelöscht.
+ * Andere Befunde – auch auf demselben Weg mit anderer Art – bleiben unverändert.
+ */
+export function applyBekannt(findings, bekannt = []) {
+  const known = new Map((bekannt || []).filter((b) => b && b.osm && b.key).map((b) => [`${b.osm}|${b.key}`, b]));
+  return (findings || []).map((f) => {
+    const b = known.get(`${f.osm}|${f.key}`);
+    return b ? { ...f, level: 'info', key: 'bekannt', text: `Bekannt: ${b.grund || 'vor Ort geklärt'} (Befund: ${f.text})` } : f;
+  });
+}
+
 const inRegion = (bbox, [lon, lat]) => lon >= bbox[0] && lon <= bbox[2] && lat >= bbox[1] && lat <= bbox[3];
 
 async function getJson(url, tries = 4) {
@@ -190,6 +203,7 @@ async function main() {
       }
       const regionShare = Math.round((line.filter((p) => inRegion(index.bbox, p)).length / line.length) * 100);
       Object.assign(entry, auditLine(line, indexWays(ways), activity), { regionShare });
+      entry.findings = applyBekannt(entry.findings, t.bekannt);
       await new Promise((r) => setTimeout(r, 1500)); // öffentlichen BRouter schonen
     } catch (err) {
       entry.error = `Routing/Prüfung gescheitert: ${err.message}`;

@@ -2053,7 +2053,14 @@
         "gebirg-hin",
         "gebirg-v1"
       ],
-      "note": "Laut Zettel „Gebirgstour“: SF – Fußgängerzone – geradeaus Richtung Hindelang – Binswangen (Radweg links) – Vorderhindelang – Bad Hindelang – Kreisel rechts Richtung Hinterstein – Hornbahn: Radtransport Bergfahrt (die Bergfahrt ist hier als Strecke gerechnet) – Gaststätte am Spielplatz rechts, oberer Weg in westlicher Richtung – am Ende rechts Richtung Straußbergalpe (Waldweg) – Straußbergalpe – Forstweg – Sonthofer Hof – Asphaltstraße Talfahrt – Altstädten. Variante 1: Beilenberg – (Ort unleserlich) – Binswangen – SF."
+      "note": "Laut Zettel „Gebirgstour“: SF – Fußgängerzone – geradeaus Richtung Hindelang – Binswangen (Radweg links) – Vorderhindelang – Bad Hindelang – Kreisel rechts Richtung Hinterstein – Hornbahn: Radtransport Bergfahrt (die Bergfahrt ist hier als Strecke gerechnet) – Gaststätte am Spielplatz rechts, oberer Weg in westlicher Richtung – am Ende rechts Richtung Straußbergalpe (Waldweg) – Straußbergalpe – Forstweg – Sonthofer Hof – Asphaltstraße Talfahrt – Altstädten. Variante 1: Beilenberg – (Ort unleserlich) – Binswangen – SF.",
+      "bekannt": [
+        {
+          "osm": "way/8050907",
+          "key": "radverbot",
+          "grund": "an der Hornbahn-Bergstation geschoben (Thomas, 03.12.2026)"
+        }
+      ]
     },
     {
       "id": "2025-gebirgstour-variante-2",
@@ -2068,7 +2075,14 @@
         "gebirg-hin",
         "gebirg-v2"
       ],
-      "note": "Laut Zettel „Gebirgstour“: SF – Fußgängerzone – geradeaus Richtung Hindelang – Binswangen (Radweg links) – Vorderhindelang – Bad Hindelang – Kreisel rechts Richtung Hinterstein – Hornbahn: Radtransport Bergfahrt (die Bergfahrt ist hier als Strecke gerechnet) – Gaststätte am Spielplatz rechts, oberer Weg in westlicher Richtung – am Ende rechts Richtung Straußbergalpe (Waldweg) – Straußbergalpe – Forstweg – Sonthofer Hof – Asphaltstraße Talfahrt – Altstädten. Variante 2: Unterthalhofen – Oberthalhofen – Fischen – Obermaiselstein – Bolsterlang – Kierwang – Ofterschwang – SF."
+      "note": "Laut Zettel „Gebirgstour“: SF – Fußgängerzone – geradeaus Richtung Hindelang – Binswangen (Radweg links) – Vorderhindelang – Bad Hindelang – Kreisel rechts Richtung Hinterstein – Hornbahn: Radtransport Bergfahrt (die Bergfahrt ist hier als Strecke gerechnet) – Gaststätte am Spielplatz rechts, oberer Weg in westlicher Richtung – am Ende rechts Richtung Straußbergalpe (Waldweg) – Straußbergalpe – Forstweg – Sonthofer Hof – Asphaltstraße Talfahrt – Altstädten. Variante 2: Unterthalhofen – Oberthalhofen – Fischen – Obermaiselstein – Bolsterlang – Kierwang – Ofterschwang – SF.",
+      "bekannt": [
+        {
+          "osm": "way/8050907",
+          "key": "radverbot",
+          "grund": "an der Hornbahn-Bergstation geschoben (Thomas, 03.12.2026)"
+        }
+      ]
     },
     {
       "id": "2025-alpsee-oberstaufen-tour-1",
@@ -2118,7 +2132,14 @@
       "segments": [
         "lindau"
       ],
-      "note": "Laut Zettel „Straßentour“ (nur Hinweg, Rückweg nicht notiert): Sonthofen – Blaichach – Immenstadt (1. Kreisel rechts Unterführung, 2. links Stadt, 3. rechts Bahnhof, 4. geradeaus) – Missen – Wiederhofen – (zwei Orte unleserlich, evtl. …ried) – Harbatshofen? – Stiefenhofen (über B308, Kreisel geradeaus) – Weiler – Ellhofen? – Böserscheidegg – Scheidegg – (…ried, unleserlich) – Hub – Kirchdorf (Hohenweiler) – Hörbranz – Bodenseeufer, Radweg Bregenz–Lindau rechts – LINDAU."
+      "note": "Laut Zettel „Straßentour“ (nur Hinweg, Rückweg nicht notiert): Sonthofen – Blaichach – Immenstadt (1. Kreisel rechts Unterführung, 2. links Stadt, 3. rechts Bahnhof, 4. geradeaus) – Missen – Wiederhofen – (zwei Orte unleserlich, evtl. …ried) – Harbatshofen? – Stiefenhofen (über B308, Kreisel geradeaus) – Weiler – Ellhofen? – Böserscheidegg – Scheidegg – (…ried, unleserlich) – Hub – Kirchdorf (Hohenweiler) – Hörbranz – Bodenseeufer, Radweg Bregenz–Lindau rechts – LINDAU.",
+      "bekannt": [
+        {
+          "osm": "way/254698508",
+          "key": "radverbot",
+          "grund": "Uferweg so gefahren (Thomas, 03.12.2026)"
+        }
+      ]
     },
     {
       "id": "2025-strassentour-freibergsee",
@@ -2138,6 +2159,13 @@
         47.33,
         10.55,
         47.66
+      ],
+      "bekannt": [
+        {
+          "osm": "way/27128558",
+          "key": "radverbot",
+          "grund": "Edmund-Probst-Weg Richtung Kornau geschoben (Thomas, 03.12.2026)"
+        }
       ]
     },
     {
@@ -2172,7 +2200,14 @@
       "segments": [
         "pfaender-ueberlingen"
       ],
-      "note": "Auf Zuruf eingetragen (kein Zettel): Pfändergipfel – Abfahrt nach Bregenz – Bodensee-Radweg über Lindau, Wasserburg, Kressbronn, Langenargen – Friedrichshafen – Markdorf – Überlingen. Zwischenorte am See angenommen; einfache Strecke."
+      "note": "Auf Zuruf eingetragen (kein Zettel): Pfändergipfel – Abfahrt nach Bregenz – Bodensee-Radweg über Lindau, Wasserburg, Kressbronn, Langenargen – Friedrichshafen – Markdorf – Überlingen. Zwischenorte am See angenommen; einfache Strecke.",
+      "bekannt": [
+        {
+          "osm": "way/254698508",
+          "key": "radverbot",
+          "grund": "Uferweg so gefahren (Thomas, 03.12.2026)"
+        }
+      ]
     },
     {
       "id": "2025-vier-seen-fuessen",
